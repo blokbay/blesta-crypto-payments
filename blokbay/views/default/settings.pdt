@@ -1,0 +1,32 @@
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Blokbay.secret_key', true), 'secret_key', ['class' => 'form-label']);
+    $this->Form->fieldPassword('secret_key', ['id' => 'secret_key', 'class' => 'form-control', 'value' => ($meta['secret_key'] ?? null)]);
+    ?>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Blokbay.webhook_secret', true), 'webhook_secret', ['class' => 'form-label']);
+    $this->Form->fieldPassword('webhook_secret', ['id' => 'webhook_secret', 'class' => 'form-control', 'value' => ($meta['webhook_secret'] ?? null)]);
+    ?>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Blokbay.public_key', true), 'public_key', ['class' => 'form-label']);
+    $this->Form->fieldText('public_key', ($meta['public_key'] ?? null), ['id' => 'public_key', 'class' => 'form-control']);
+    ?>
+</div>
+<div class="mb-3">
+    <?php
+    $this->Form->label($this->_('Blokbay.api_url', true), 'api_url', ['class' => 'form-label']);
+    $this->Form->fieldText('api_url', ($meta['api_url'] ?? null), ['id' => 'api_url', 'class' => 'form-control', 'placeholder' => 'https://blokbay.com']);
+    ?>
+</div>
+
+<div class="title_row">
+    <h3><?php $this->_('Blokbay.webhook_title'); ?></h3>
+</div>
+<div class="pad">
+    <p><?php $this->_('Blokbay.webhook_note'); ?></p>
+    <code><?php echo $this->Html->safe($callback_url ?? ''); ?></code>
+</div>

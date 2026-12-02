@@ -1,0 +1,15 @@
+{
+    "version": "1.0.0",
+    "name": "Blokbay.name",
+    "description": "Blokbay.description",
+    "icon": "bi bi-currency-bitcoin",
+    "logo": "views/default/images/logo.png",
+    "authors": [
+        {
+            "name": "Blokbay",
+            "url": "https://blokbay.com"
+        }
+    ],
+    "currencies": ["USD", "EUR", "GBP", "CHF", "JPY", "CAD", "AUD", "SGD", "HKD", "AED"],
+    "signup_url": "https://blokbay.com/crypto-payment-gateway"
+}

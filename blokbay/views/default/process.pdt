@@ -1,0 +1,4 @@
+<a href="<?php echo $this->Html->safe($post_to ?? null); ?>" class="btn btn-lg btn-success" rel="noopener">
+    <?php $this->_('Blokbay.pay'); ?>
+</a>
+<p class="small text-muted"><?php $this->_('Blokbay.intro'); ?></p>
