@@ -1,3 +1,4 @@
+<?php echo $connect_box ?? ''; ?>
 <div class="mb-3">
     <?php
     $this->Form->label($this->_('Blokbay.secret_key', true), 'secret_key', ['class' => 'form-label']);

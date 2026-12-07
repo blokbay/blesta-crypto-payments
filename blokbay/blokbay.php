@@ -24,6 +24,7 @@ class Blokbay extends NonmerchantGateway
     public function __construct()
     {
         Loader::load(dirname(__FILE__) . DS . 'lib' . DS . 'BlokbayClient.php');
+        Loader::load(dirname(__FILE__) . DS . 'lib' . DS . 'BlokbayConnect.php');
         // Language first, so the names in config.json resolve.
         Language::loadLang('blokbay', null, dirname(__FILE__) . DS . 'language' . DS);
         $this->loadConfig(dirname(__FILE__) . DS . 'config.json');
@@ -46,8 +47,26 @@ class Blokbay extends NonmerchantGateway
         Loader::loadHelpers($this, ['Form', 'Html']);
         $this->view->set('meta', $meta);
         $this->view->set('callback_url', $this->callbackUrl());
+        $this->view->set('connect_box', $this->connectBox($meta));
 
         return $this->view->fetch();
+    }
+
+    /**
+     * "Connect with Blokbay" box for the settings page. A Blesta gateway has no admin action of its own, so the connection runs in the
+     * administrator's browser (Blokbay_BlestaConnect::browserBox): PKCE in JavaScript, return on the same settings page, keys written
+     * into the fields of this form and saved with the normal Save button (Blesta session and CSRF token).
+     */
+    private function connectBox(?array $meta = null)
+    {
+        $core = new Blokbay_BlestaConnect('', (string) Configure::get('Blesta.language'));
+
+        return $core->browserBox([
+            'platform' => 'blesta',
+            'fields' => ['secret_key' => 'secret_key', 'webhook_secret' => 'webhook_secret', 'public_key' => 'public_key', 'api_url' => 'api_url'],
+            'webhook' => $this->callbackUrl(),
+            'connected' => !empty($meta['secret_key']),
+        ]);
     }
 
     public function editSettings(array $meta)
